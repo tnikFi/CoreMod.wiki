@@ -32,6 +32,7 @@ The default configurations should not be overwritten in the `appsettings.json` f
 The following configurations are the most important ones to set up:
 
 * `Discord:BotToken` - The token of the Discord bot. Used to connect to Discord.
+* `Discord:DebugGuildId` - ID of the Discord guild you're using for development. Slash commands and other interactions are only registered in this guild during development, as registering interactions globally can be too slow for development.
 
 Other configurations can be overridden at your discretion.
 
