@@ -1,16 +1,14 @@
-# Development Instructions
-
-## Required software
+# Required software
 
 * [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) or a different SQL Server instance
 * [.NET 7.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/7.0)
 
-## Recommended tools
+# Recommended tools
 
 * .NET IDE, such as [Visual Studio](https://visualstudio.microsoft.com/vs/) or [JetBrains Rider](https://www.jetbrains.com/rider/)
 * [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) or similar for database management
 
-## Setting up the database
+# Setting up the database
 
 1. Create a new database called `CoreMod` in your SQL Server instance
 2. If you are using a different SQL Server instance than SQL Server Express, you will need to use a different connection string than the default one. You can do this by adding a `ConnectionStrings:DefaultConnection` value in the user secrets file of the Web project.
@@ -19,7 +17,7 @@
 4. The required tables will be created based on the latest migrations when the application is started.
    * You can also update the database schema manually by running the `dotnet ef database update` command in the `Infrastructure` project directory.
 
-## Setting up a Discord application
+# Setting up a Discord application
 
 You will need to use your own Discord application for development, as application IDs and tokens are not (and should not be) included in version control.
 
@@ -27,7 +25,7 @@ You will need to use your own Discord application for development, as applicatio
 2. Create a bot for the application
 3. Copy the bot token
 
-## Setting up the user secrets file
+# Setting up the user secrets file
 
 The default configurations should not be overwritten in the `appsettings.json` file without good reason. For local development, use the user secrets file of the Web project to override the default configurations.
 
@@ -37,13 +35,13 @@ The following configurations are the most important ones to set up:
 
 Other configurations can be overridden at your discretion.
 
-## Running the application
+# Running the application
 
 1. Open the solution in your IDE of choice
 2. Make sure that the `Web` project is set as the startup project
 3. Run the application
 
-## Making changes to the database schema
+# Making changes to the database schema
 
 CoreMod uses a code-first approach to database schema management. This means that the database schema is defined in code, and the database is updated based on the code.
 
@@ -52,7 +50,7 @@ CoreMod uses a code-first approach to database schema management. This means tha
 * Column configurations for the models should primarily be done using data annotations in the model classes
   * Fluent API configurations should only be used if data annotations are not sufficient
 
-### Creating a new migration
+## Creating a new migration
 
 Making changes to the data models or the database context will require a new migration to be created. This can be done using the `dotnet ef migrations add <migration name>` command in the `Infrastructure` project directory.
 
