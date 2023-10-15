@@ -1,1 +1,10 @@
 The web-based control panel uses OAuth2 authorization code flow with PKCE to allow users to log in using their Discord account.
+
+1. When logging in, the user is redirected to Discord's login page.
+2. After logging in with Discord, the user is redirected back to the web control panel with an authorization code.
+3. The authorization code and code verifier are sent to the backend's `api/Token` endpoint.
+4. The backend gets an access token from Discord using the user's authorization code.
+5. The user's profile information is retrieved using the access token.
+6. A JSON web token that contains the user's identity claims is generated.
+7. The access token, refresh token, JWT and other authentication information is sent to the client.
+8. The client uses the JWT to access other API endpoints.
