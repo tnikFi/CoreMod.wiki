@@ -9,6 +9,15 @@
 * .NET IDE, such as [Visual Studio](https://visualstudio.microsoft.com/vs/) or [JetBrains Rider](https://www.jetbrains.com/rider/)
 * [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) or similar for database management
 
+# Setting up a Discord application
+
+You will need to use your own Discord application for development, as application IDs and tokens are not (and should not be) included in version control.
+
+1. Create a new application in the [Discord Developer Portal](https://discord.com/developers/applications)
+2. Create a bot for the application
+3. Safely store the bot token for development
+4. Copy and safely store the application's OAuth2 client secret for development
+
 # Backend development
 
 ## Setting up the database
@@ -19,14 +28,6 @@
 3. Verify that the database user has permissions to modify the database schema.
 4. The required tables will be created based on the latest migrations when the application is started.
    * You can also update the database schema manually by running the `dotnet ef database update` command in the `Infrastructure` project directory.
-
-## Setting up a Discord application
-
-You will need to use your own Discord application for development, as application IDs and tokens are not (and should not be) included in version control.
-
-1. Create a new application in the [Discord Developer Portal](https://discord.com/developers/applications)
-2. Create a bot for the application
-3. Copy the bot token
 
 ## Setting up the user secrets file
 
@@ -60,3 +61,46 @@ CoreMod uses a code-first approach to database schema management. This means tha
 Making changes to the data models or the database context will require a new migration to be created. This can be done using the `dotnet ef migrations add <migration name>` command in the `Infrastructure` project directory.
 
 Migration names should briefly describe the changes made in the migration and should be written in PascalCase. For example, a migration that adds a new table for storing user data could be named `AddUserData`. A migration that adds a new column to an existing table could be named `AddUserNameToModerationLog`.
+
+## Making changes to the REST API
+
+Refer to [API endpoint changes](#api-endpoint-changes) for the steps required to update the REST API.
+
+# Frontend development
+
+## Frontend development guidelines
+
+- Frontend code should not cause any ESLint errors or warnings.
+- Frontend code should be formatted using the Prettier rules defined in `src/ReactUi/.prettierrc`.
+- All pages should be responsive and compatible with all reasonable viewport sizes.
+- Good web vitals for each page should be pursued.
+- Each page should have good accessibility. Using the (Material UI)[https://mui.com/core/] components where possible can help with this.
+
+## Setting up environment variables
+
+Some environment variables are required in order for the frontend to work correctly with the backend.
+
+1. Navigate to the root directory of the web UI. (src/ReactUi)
+2. Add a `.env.local` file to the web UI root directory.
+3. Add the following variables to the file:
+   ```env
+   VITE_CLIENT_ID=0 # Replace with client ID of your Discord OAuth2 application
+   ```
+
+Since the frontend uses Vite, environment variable names need to be prefixed with `VITE_` in order to be loaded correctly. The other environment variables needed for development and Discord authentication are included in the `.env` and `.env.development` files. **These files are in version control, so do not include any secrets in them.**
+
+## Running the frontend
+
+1. Navigate to the frontend directory. (src/ReactUi)
+2. Run `npm install` to install the frontend dependencies.
+3. Run `npm run dev` to run the development server locally on port 3000.
+
+## API endpoint changes
+
+The client-side code for sending requests to the bot's REST API is auto-generated using [openapi-typescript-codegen](https://www.npmjs.com/package/openapi-typescript-codegen). Follow these steps when making any changes to the API endpoints:
+
+1. Make the required endpoint changes.
+2. Make sure the backend is running.
+3. In the frontend root directory, run `npm run generate-client` to update the generated client-side code for the REST API.
+
+**Do not make any manual changes to the `src/ReactUi/src/api` directory or its contents.** Files in this directory are auto-generated and may be overwritten when regenerating the code.
