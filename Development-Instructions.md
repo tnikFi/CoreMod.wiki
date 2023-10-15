@@ -2,6 +2,7 @@
 
 * [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) or a different SQL Server instance
 * [.NET 7.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/7.0)
+* [Node.js](https://nodejs.org/en)
 
 # Recommended tools
 
