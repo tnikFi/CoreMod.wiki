@@ -75,6 +75,7 @@ Refer to [API endpoint changes](#api-endpoint-changes) for the steps required to
 - All pages should be responsive and compatible with all reasonable viewport sizes.
 - Good web vitals for each page should be pursued.
 - Each page should have good accessibility. Using the [Material UI](https://mui.com/core/) components where possible can help with this.
+- Requests should be made to the backend REST API using the auto-generated services.
 
 ## Setting up environment variables
 
