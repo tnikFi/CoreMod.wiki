@@ -102,8 +102,8 @@ Since the frontend uses Vite, environment variable names need to be prefixed wit
 
 The client-side code for sending requests to the bot's REST API is auto-generated using [openapi-typescript-codegen](https://www.npmjs.com/package/openapi-typescript-codegen). Follow these steps when making any changes to the API endpoints:
 
-1. Make the required endpoint changes.
-2. Make sure the backend is running.
+1. Make the required changes to controllers and DTOs.
+2. Start the backend development server.
 3. In the frontend root directory, run `npm run generate-client` to update the generated client-side code for the REST API.
 
 **Do not make any manual changes to the `src/ReactUi/src/api` directory or its contents.** Files in this directory are auto-generated and may be overwritten when regenerating the code.
