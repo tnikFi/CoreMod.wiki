@@ -74,7 +74,7 @@ Refer to [API endpoint changes](#api-endpoint-changes) for the steps required to
 - Frontend code should be formatted using the Prettier rules defined in `src/ReactUi/.prettierrc`.
 - All pages should be responsive and compatible with all reasonable viewport sizes.
 - Good web vitals for each page should be pursued.
-- Each page should have good accessibility. Using the (Material UI)[https://mui.com/core/] components where possible can help with this.
+- Each page should have good accessibility. Using the [Material UI](https://mui.com/core/) components where possible can help with this.
 
 ## Setting up environment variables
 
