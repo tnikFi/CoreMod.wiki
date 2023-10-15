@@ -1,0 +1,1 @@
+The web-based control panel uses OAuth2 authorization code flow with PKCE to allow users to log in using their Discord account.
