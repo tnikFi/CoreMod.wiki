@@ -1,13 +1,13 @@
 # Required software
 
-* [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) or a different SQL Server instance
+* [PostgreSQL](https://www.postgresql.org/download/)
 * [.NET 7.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/7.0)
 * [Node.js](https://nodejs.org/en)
 
 # Recommended tools
 
 * .NET IDE, such as [Visual Studio](https://visualstudio.microsoft.com/vs/) or [JetBrains Rider](https://www.jetbrains.com/rider/)
-* [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) or similar for database management
+* [pgAdmin](https://www.pgadmin.org/download/) or similar for database management
 
 # Setting up a Discord application
 
@@ -22,8 +22,8 @@ You will need to use your own Discord application for development, as applicatio
 
 ## Setting up the database
 
-1. Create a new database called `CoreMod` in your SQL Server instance
-2. If you are using a different SQL Server instance than SQL Server Express, you will need to use a different connection string than the default one. You can do this by adding a `ConnectionStrings:DefaultConnection` value in the user secrets file of the Web project.
+1. Create a new database called `core_mod` in your PostgreSQL instance
+2. Configure the default connection string to use a suitable user in your Postgres instance. You can do this by adding a `ConnectionStrings:DefaultConnection` value in the user secrets file of the Web project.
    * Do not change the `DefaultConnection` value in the `appsettings.json` file, as this file is in version control and may be overwritten by other developers for their own environment.
 3. Verify that the database user has permissions to modify the database schema.
 4. The required tables will be created based on the latest migrations when the application is started.
@@ -35,6 +35,7 @@ The default configurations should not be overwritten in the `appsettings.json` f
 
 The following configurations are the most important ones to set up:
 
+* `ConnectionStrings:DefaultConnection` - Connection string for your development database.
 * `Discord:BotToken` - The token of the Discord bot. Used to connect to Discord.
 * `Discord:DebugGuildId` - ID of the Discord guild you're using for development. Slash commands and other interactions are only registered in this guild during development, as registering interactions globally can be too slow for development.
 * `Authentication:Oauth:ClientId` - Client ID of your Discord OAuth2 application.
