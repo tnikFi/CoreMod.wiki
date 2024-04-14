@@ -89,6 +89,7 @@ Some environment variables are required in order for the frontend to work correc
 3. Add the following variables to the file:
    ```env
    VITE_CLIENT_ID=0 # Replace with client ID of your Discord OAuth2 application
+   VITE_INVITE_URL=https://example.com # Optional. Invite link to add the bot to a new server
    ```
 
 Since the frontend uses Vite, environment variable names need to be prefixed with `VITE_` in order to be loaded correctly. The other environment variables needed for development and Discord authentication are included in the `.env` and `.env.development` files. **These files are in version control, so do not include any secrets in them.**
