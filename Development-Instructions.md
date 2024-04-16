@@ -90,6 +90,12 @@ Some environment variables are required in order for the frontend to work correc
    ```env
    VITE_CLIENT_ID=0 # Replace with client ID of your Discord OAuth2 application
    VITE_INVITE_URL=https://example.com # Optional. Invite link to add the bot to a new server
+
+   # Home page footer links. All optional.
+   VITE_GITHUB_URL=https://example.com # Link to the source code on GitHub
+   VITE_BUG_REPORT_URL=https://example.com # Link to create a bug report
+   VITE_FEATURE_REQUEST_URL=https://example.com # Link to create a feature request
+   VITE_DOCUMENTATION_URL=https://example.com # Link to documentation
    ```
 
 Since the frontend uses Vite, environment variable names need to be prefixed with `VITE_` in order to be loaded correctly. The other environment variables needed for development and Discord authentication are included in the `.env` and `.env.development` files. **These files are in version control, so do not include any secrets in them.**
